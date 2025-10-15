@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Bản đồ hành trình Bác Hồ</title>
+  <link rel="stylesheet" href="map.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+</head>
+<body>
+  <header>
+    <h1>🌍 Hành trình Dấu chân Bác Hồ</h1>
+  </header>
+
+  <div id="map"></div>
+  
+<button id="backBtn" class="back-btn" type="button" onclick="window.location.href='index.html'">
+  🔙 Quay lại Việt Nam
+</button>
+
+  <footer>
+    <p>“Không có gì quý hơn độc lập tự do.” – Hồ Chí Minh</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-polylinedecorator/1.7.0/leaflet.polylineDecorator.min.js"></script>
+  <script src="data.js"></script>
+  <script src="map.js"></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at center, #7a0000 0%, #200000 90%);
+  font-family: 'Be Vietnam Pro', sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* 🔝 HEADER CỐ ĐỊNH – thiết kế hiện đại đậm chất lịch sử */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 18px 0;
+  background: linear-gradient(90deg, rgba(120,0,0,0.95), rgba(255,215,0,0.85));
+  border-bottom: 2px solid rgba(255,215,0,0.7);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  text-align: center;
+  z-index: 1000;
+  transition: all 0.4s ease;
+  backdrop-filter: blur(6px);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #FFD700;
+  text-shadow: 0 0 10px #000, 0 0 25px rgba(255,215,0,0.7);
+  animation: glowText 3s infinite alternate ease-in-out;
+}
+
+.header p {
+  font-size: 1.1rem;
+  color: #fff;
+  text-shadow: 0 0 8px rgba(0,0,0,0.7);
+  margin-top: 8px;
+}
+
+@keyframes glowText {
+  from { text-shadow: 0 0 10px #FFD700, 0 0 25px rgba(255,215,0,0.6); }
+  to { text-shadow: 0 0 20px #fff, 0 0 40px rgba(255,215,0,0.9); }
+}
+
+/* Khi cuộn xuống, header thu nhỏ lại */
+.header.scrolled {
+  padding: 10px 0;
+  background: linear-gradient(90deg, rgba(80,0,0,0.95), rgba(255,215,0,0.8));
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* 🖼️ Lưới trưng bày ảnh */
+.gallery-container {
+  margin-top: 140px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  padding: 60px;
+  justify-items: center;
+}
+
+/* 🖼️ Khung ảnh */
+.gallery-item {
+  position: relative;
+  width: 320px;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 4px solid #FFD700;
+  background: #000;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  cursor: pointer;
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.9);
+  transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.gallery-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 35px rgba(255, 255, 0, 0.7);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1);
+  filter: brightness(1.1);
+}
+
+/* 📜 Thông tin ảnh khi hover */
+.info {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  padding: 20px;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  transition: opacity 0.4s ease;
+  border-radius: 8px;
+}
+
+.gallery-item:hover .info {
+  opacity: 1;
+}
+
+/* 🩶 Modal phóng to ảnh */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(5px);
+  transition: all 0.4s ease;
+  opacity: 0;
+}
+
+.modal.active {
+  display: flex;
+  opacity: 1;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* Ảnh phóng to */
+/* ----- Modal (phóng to ảnh) ----- */
+.modal {
+  display: none; /* Ẩn mặc định */
+  position: fixed;
+  z-index: 9999; /* Nằm trên cùng */
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.8);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal.active {
+  display: flex; /* Hiện ra khi có class active */
+}
+
+.modal-img {
+  max-width: 90%;
+  max-height: 80%;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+  animation: zoomIn 0.3s ease;
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Nút đóng */
+.modal .close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.modal .close:hover {
+  color: #f00;
+}
+
+/* Caption dưới ảnh */
+#caption {
+  margin-top: 10px;
+  color: #ddd;
+  text-align: center;
+  font-size: 18px;
+}
+
+
+/* 🔙 Nút quay lại */
+.back-btn {
+  position: fixed;
+  top: 20px;
+  left: 25px;
+  background: rgba(255, 215, 0, 0.15);
+  color: #FFD700;
+  border: 2px solid #FFD700;
+  border-radius: 50px;
+  padding: 10px 22px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 1500;
+  backdrop-filter: blur(5px);
+  transition: all 0.4s ease;
+  text-shadow: 1px 1px 5px #000;
+}
+
+.back-btn:hover {
+  background: rgba(255, 215, 0, 0.3);
+  transform: scale(1.05);
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.7);
+}
+
+/* 🪶 Footer */
+.footer {
+  text-align: center;
+  padding: 25px;
+  background: rgba(0,0,0,0.7);
+  border-top: 1px solid rgba(255,255,255,0.2);
+  font-size: 0.9rem;
+  color: #FFD700;
+  letter-spacing: 1px;
+  margin-top: 50px;
+}
+
