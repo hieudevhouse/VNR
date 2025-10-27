@@ -11,17 +11,31 @@
   <div class="hero">
     <div class="overlay"></div>
 
-    <!-- Ngôi sao vàng trung tâm -->
+    <!-- 🌟 Ngôi sao vàng trung tâm -->
     <div class="star"></div>
 
-    <!-- Hình hai bên -->
+  <!-- 🎵 Nút phát nhạc -->
+<div class="music-player" id="musicPlayer">
+  <button id="musicBtn" class="music-btn">
+    <span class="icon">▶️</span>
+  </button>
+  <div class="music-info">
+    <p class="song-title">🎶 Thăng Long 1972 – Bầu Trời Rực Lửa</p>
+  </div>
+  <audio id="audio" src="music/Thăng Long 1972 – Bầu Trời Rực Lửa.mp3"></audio>
+</div>
+
+
+    <!-- 🖼 Hình hai bên -->
     <img src="assets/OIP.webp" alt="Bác Hồ đọc bản tuyên ngôn" class="side-image left-image">
     <img src="assets/contauBacHo.jpg" alt="Bác Hồ trên con tàu ra đi tìm đường cứu nước" class="side-image right-image">
 
+    <!-- 🖋 Câu trích dẫn -->
     <div class="quote">
       <h1>“Không có gì quý hơn<br>độc lập tự do.”</h1>
     </div>
 
+    <!-- ✨ Nội dung trung tâm -->
     <div class="content">
       <h2>Dấu chân Bác Hồ</h2>
       <p>Hành trình tìm đường cứu nước vĩ đại của Người</p>
@@ -35,5 +49,27 @@
   </div>
 
   <footer class="credit">Created by MinhHieu</footer>
+
+<script>
+  const btn = document.getElementById('musicBtn');
+  const audio = document.getElementById('audio');
+  const icon = btn.querySelector('.icon');
+
+  let isPlaying = false;
+
+  btn.addEventListener('click', () => {
+    if (!isPlaying) {
+      audio.play();
+      icon.textContent = '⏸️';
+      btn.classList.add('playing');
+    } else {
+      audio.pause();
+      icon.textContent = '▶️';
+      btn.classList.remove('playing');
+    }
+    isPlaying = !isPlaying;
+  });
+</script>
+
 </body>
 </html>
